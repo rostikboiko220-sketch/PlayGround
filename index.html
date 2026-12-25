@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>INVADER // EARTHFALL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div class="brand"><span class="brand-mark">▲</span><div><b>INVADER</b><small>EARTHFALL</small></div></div>
+      <div class="stats">
+        <div><small>SCORE</small><strong id="score">000000</strong></div>
+        <div><small>WAVE</small><strong id="wave">01</strong></div>
+        <div><small>HULL</small><strong id="hull">4</strong></div>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Space Invaders game"></canvas>
+      <div class="scanlines"></div>
+      <div id="overlay" class="overlay visible">
+        <div class="mission-card">
+          <div class="eyebrow">HUMAN DEFENSE DETECTED</div>
+          <h1 id="title">INVADE<br><em>THE EARTH</em></h1>
+          <p id="subtitle">Descend through the defenses. Destroy the humans. Capture the planet.</p>
+          <button id="startBtn">BEGIN INVASION <span>→</span></button>
+          <div class="controls"><kbd>A</kbd><kbd>D</kbd><span>MOVE</span><kbd>SPACE</kbd><span>FIRE</span></div>
+        </div>
+      </div>
+      <div id="flash" class="flash"></div>
+    </section>
+
+    <footer class="statusbar">
+      <span><i class="dot"></i> SECTOR 7G // LIVE</span>
+      <span id="statusText">AWAITING DROP</span>
+    </footer>
+  </main>
+
+  <div class="touch-controls" aria-label="Touch controls">
+    <button id="leftBtn" aria-label="Move left">‹</button>
+    <button id="fireBtn" class="fire-btn" aria-label="Fire">FIRE</button>
+    <button id="rightBtn" aria-label="Move right">›</button>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

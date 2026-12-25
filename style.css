@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:wght@500;600;700&display=swap');
+
+:reset {}
+:root { --ink:#071019; --paper:#e9eddf; --lime:#b7ed39; --acid:#d8ff62; --red:#ff4d3d; }
+* { box-sizing:border-box; }
+html, body { margin:0; min-height:100%; background:#090d0d; }
+body { color:var(--paper); font-family:'Chakra Petch',sans-serif; overflow:hidden; }
+.game-shell { width:100vw; height:100dvh; display:grid; grid-template-rows:78px minmax(0,1fr) 38px; background:#111715; }
+.hud { display:flex; align-items:center; justify-content:space-between; padding:0 4.5vw; border-bottom:1px solid #4c5a54; background:linear-gradient(90deg,#101817,#18201d); }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:42px; height:42px; display:grid; place-items:center; background:var(--lime); color:#101713; font-size:20px; clip-path:polygon(50% 0,100% 100%,70% 100%,50% 72%,30% 100%,0 100%); }
+.brand b { display:block; font-family:'Black Ops One',Impact,sans-serif; font-size:19px; letter-spacing:3px; line-height:1; }
+.brand small { color:#8c9a91; font-size:9px; letter-spacing:5px; }
+.stats { display:flex; height:100%; }
+.stats div { min-width:110px; border-left:1px solid #3e4945; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; padding:0 18px; }
+.stats small { color:#839087; font-size:9px; letter-spacing:2px; }
+.stats strong { font-family:'Black Ops One',Impact,sans-serif; color:var(--lime); font-size:20px; letter-spacing:2px; }
+.stage-wrap { position:relative; min-height:0; overflow:hidden; background:#08101a; }
+canvas { width:100%; height:100%; display:block; object-fit:contain; }
+.scanlines { pointer-events:none; position:absolute; inset:0; opacity:.12; background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(174,230,191,.12) 4px); }
+.overlay { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(90deg,rgba(5,10,13,.92),rgba(5,10,13,.18)); opacity:0; pointer-events:none; transition:.25s; }
+.overlay.visible { opacity:1; pointer-events:auto; }
+.mission-card { width:min(510px,86vw); margin-right:min(35vw,420px); }
+.eyebrow { display:inline-block; color:#101713; background:var(--lime); padding:6px 10px; font-size:11px; font-weight:700; letter-spacing:2px; transform:skew(-8deg); }
+h1 { margin:18px 0 10px; font-family:'Black Ops One',Impact,sans-serif; font-size:clamp(48px,7vw,82px); line-height:.82; letter-spacing:-3px; text-transform:uppercase; text-shadow:4px 4px 0 #0c1714; }
+h1 em { color:var(--lime); font-style:normal; }
+.mission-card p { max-width:430px; color:#b9c3bb; font-size:14px; line-height:1.6; }
+button { font-family:'Chakra Petch',sans-serif; }
+#startBtn { margin-top:18px; width:260px; height:54px; border:0; background:var(--lime); color:#101713; font-weight:700; letter-spacing:2px; cursor:pointer; box-shadow:8px 8px 0 #35421f; }
+#startBtn span { float:right; margin-right:8px; font-size:20px; }
+.controls { display:flex; align-items:center; gap:7px; margin-top:28px; color:#748078; font-size:10px; letter-spacing:1px; }
+.controls kbd { min-width:28px; height:28px; display:grid; place-items:center; border:1px solid #59655f; color:#dbe4dc; font-family:inherit; }
+.controls span { margin-right:12px; }
+.statusbar { display:flex; align-items:center; justify-content:space-between; padding:0 4.5vw; background:#0b1110; border-top:1px solid #35413d; color:#718078; font-size:9px; letter-spacing:2px; }
+.dot { display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 8px var(--lime); }
+.flash { pointer-events:none; position:absolute; inset:0; opacity:0; background:#b7ed39; mix-blend-mode:screen; }
+.flash.active { animation:flash .16s steps(2); }
+@keyframes flash { 50% { opacity:.18 } }
+.touch-controls { display:none; position:fixed; z-index:20; left:0; right:0; bottom:48px; justify-content:space-between; padding:0 18px; pointer-events:none; }
+.touch-controls button { pointer-events:auto; width:64px; height:64px; border-radius:50%; border:1px solid rgba(183,237,57,.5); background:rgba(10,18,16,.78); color:var(--lime); font-size:34px; backdrop-filter:blur(5px); touch-action:none; }
+.touch-controls .fire-btn { width:72px; height:72px; border-radius:12px; font-size:12px; font-weight:700; letter-spacing:1px; }
+@media (max-width:760px), (max-height:520px) {
+  .game-shell { grid-template-rows:58px minmax(0,1fr) 30px; }
+  .hud { padding:0 14px; }
+  .brand-mark { width:34px; height:34px; }
+  .brand b { font-size:14px; }
+  .brand small { letter-spacing:3px; }
+  .stats div { min-width:58px; padding:0 7px; }
+  .stats div:first-child { min-width:76px; }
+  .stats strong { font-size:15px; }
+  .mission-card { margin:0; text-align:center; }
+  h1 { font-size:46px; }
+  .mission-card p { margin-inline:auto; }
+  .controls { display:none; }
+  #startBtn { width:min(280px,78vw); }
+  .touch-controls { display:flex; }
+  .statusbar { padding:0 14px; }
+}
